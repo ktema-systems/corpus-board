@@ -10,6 +10,9 @@ ktma:
   kind: "device"
   products: ["Ktema"]
   platforms: ["bare-metal"]
+  establishes:
+    part: esp32-s3
+    cell: hw
   claim: >-
     A part with no operating system writes a record into its own flash and reads it back by its
     address after a reset.
