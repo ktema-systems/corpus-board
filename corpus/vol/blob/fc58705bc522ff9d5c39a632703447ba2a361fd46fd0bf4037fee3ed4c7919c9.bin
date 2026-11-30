@@ -1,0 +1,15 @@
+{
+  "activity": "verify",
+  "subject": "shape",
+  "platform": "host",
+  "revision": "0cdab34",
+  "created": "2026-11-28T20:11:11Z",
+  "class": "partial",
+  "claim": "the tree at 0cdab34 publishes abi 7, format 0.1, 33 entry points, 20 crates, and 259 declared cases",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {},
+  "payload": "{\"abi\":7,\"crates\":20,\"entry_points\":33,\"format\":\"0.1\",\"revision\":\"0cdab34\",\"tests\":259}",
+  "content_hash": "sha256:f7a24833b298af30427d5647276d71d62504df8abc3378ab9c26ec5a6b7472e2"
+}

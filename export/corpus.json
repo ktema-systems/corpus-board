@@ -451,6 +451,30 @@
       "claim": "one point read asks the medium for 1 framing and 3 fact reads at 64 records and at 11172; a listing asks for 0",
       "content_hash": "sha256:713a2fb0ea406d1773f14f156ebd6abb73a68355e30c5c7f54bfbe91ab9333ca",
       "kind": "fact"
+    },
+    {
+      "key": "verify/0cdab34/host/shape/2026-11-28T20:11:11Z",
+      "activity": "verify",
+      "subject": "shape",
+      "platform": "host",
+      "revision": "0cdab34",
+      "created": "2026-11-28T20:11:11Z",
+      "class": "partial",
+      "claim": "the tree at 0cdab34 publishes abi 7, format 0.1, 33 entry points, 20 crates, and 259 declared cases",
+      "content_hash": "sha256:f7a24833b298af30427d5647276d71d62504df8abc3378ab9c26ec5a6b7472e2",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/fbc32ca/host/shape/2026-11-28T20:13:28Z",
+      "activity": "verify",
+      "subject": "shape",
+      "platform": "host",
+      "revision": "fbc32ca",
+      "created": "2026-11-28T20:13:28Z",
+      "class": "exhaustive",
+      "claim": "the tree at fbc32ca publishes abi 7, format 0.1, 33 entry points, 20 crates, and 259 declared cases",
+      "content_hash": "sha256:7b6fcb0c64ac98164396d2d5f0d17477a6cdd314bb2a3af5a7eb744701c1df45",
+      "kind": "fact"
     }
   ],
   "claims": {

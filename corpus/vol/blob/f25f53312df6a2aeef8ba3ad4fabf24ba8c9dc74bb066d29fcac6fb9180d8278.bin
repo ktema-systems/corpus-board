@@ -1,0 +1,15 @@
+{
+  "activity": "verify",
+  "subject": "shape",
+  "platform": "host",
+  "revision": "fbc32ca",
+  "created": "2026-11-28T20:13:28Z",
+  "class": "exhaustive",
+  "claim": "the tree at fbc32ca publishes abi 7, format 0.1, 33 entry points, 20 crates, and 259 declared cases",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {},
+  "payload": "{\"abi\":7,\"crates\":20,\"entry_points\":33,\"format\":\"0.1\",\"revision\":\"fbc32ca\",\"tests\":259,\"tests_digest\":\"f38c44fb12f8fa625bbdb5a3316bbc1db8213ebabb09d62d7323469144453e29\"}",
+  "content_hash": "sha256:7b6fcb0c64ac98164396d2d5f0d17477a6cdd314bb2a3af5a7eb744701c1df45"
+}
