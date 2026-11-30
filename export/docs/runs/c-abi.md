@@ -5,6 +5,10 @@ description: >-
   same fifteen measurements on both.
 ktma:
   command: "demo/tools/record/proof-capi-arch.sh"
+  establishes:
+    - { part: esp32-c6, cell: emu }
+    - { part: nrf52840, cell: emu }
+    - { part: stm32f4, cell: emu }
   href: "https://asciinema.org/a/qKmoAREJtuVC2hej"
   poster: "/proofs/c-abi.png"
   posterAlt: >-

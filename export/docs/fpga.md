@@ -12,6 +12,7 @@ ktma:
   kind: "video"
   products: ["Ktema"]
   platforms: ["fpga"]
+  establishes: { part: ice40, cell: hw }
   claim: >-
     Every value the die is handed is inside the alphabet, and one value outside it is refused
     rather than summed.
