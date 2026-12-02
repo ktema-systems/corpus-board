@@ -9,12 +9,12 @@ ktma:
   products: ["Kletos"]
   platforms: ["host"]
   command: "demo/tools/record/robot-session.sh"
-  href: "/proofs/robot.mp4"
+  href: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-robot/20261202-133600.mp4"
   poster: "/proofs/robot.png"
   posterAlt: >-
     A terminal driving the SpiderPi: two commands accepted with the address each was penned at, and
     a Move refused for JOINT_POWER_OFF with its own address.
-  video: "/proofs/robot.mp4"
+  video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-robot/20261202-133600.mp4"
 ---
 
 A session on the SpiderPi Pro, a Raspberry Pi 5 with the vendor's own controller. The joint motor

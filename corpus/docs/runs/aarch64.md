@@ -9,12 +9,12 @@ ktma:
   products: ["Ktema"]
   platforms: ["host"]
   command: "demo/tools/record/aarch64-host.sh"
-  href: "/proofs/aarch64.mp4"
+  href: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-aarch64/20261202-133500.mp4"
   poster: "/proofs/aarch64.png"
   posterAlt: >-
     A terminal on the Pi 5: the volume initialized at format 0.1, a fact written with its address,
     and the same fact read back under that address.
-  video: "/proofs/aarch64.mp4"
+  video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-aarch64/20261202-133500.mp4"
 ---
 
 The aarch64 build of the record engine, carried by `kleis 0.1.0`, on a Raspberry Pi 5 running its
