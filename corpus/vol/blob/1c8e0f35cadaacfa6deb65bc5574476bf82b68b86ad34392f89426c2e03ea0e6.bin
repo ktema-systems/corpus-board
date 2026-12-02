@@ -1,0 +1,22 @@
+{
+  "activity": "demo",
+  "subject": "device",
+  "platform": "bare-metal",
+  "revision": "91aff9d",
+  "created": "2026-11-12T18:40:22Z",
+  "class": "partial",
+  "claim": "A RISC-V device tier and the host write the same volume, byte for byte: 0x299bd5d0e1821fab on both.",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "revision_inferred": true
+  },
+  "payload": "{\"command\":\"verify/device/check.sh\",\"cast\":\"https://asciinema.org/a/8UfhlLz8SXaISjrS\",\"poster\":\"/proofs/device.png\",\"video_bytes\":1319902}",
+  "content_hash": "sha256:e9c0394931ce798ed95a5de3c0b8714f025826a4d0f80e3e442073edf2725cd2",
+  "object": {
+    "path": "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-device/20261201-233400.mp4",
+    "bytes": 1319902,
+    "digest": "sha256:6d859dac294cf64541b57af3fd165704d29de47b78bc6fa20f5fa5eb1e69c80d"
+  }
+}

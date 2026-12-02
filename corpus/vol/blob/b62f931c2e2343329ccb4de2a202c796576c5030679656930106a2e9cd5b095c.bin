@@ -1,0 +1,36 @@
+{
+  "activity": "demo",
+  "subject": "c-abi",
+  "platform": "bare-metal",
+  "revision": "91aff9d",
+  "created": "2026-11-12T18:40:23Z",
+  "class": "partial",
+  "claim": "The same C test body linked from C and run under QEMU on a Cortex-M4 and a RISC-V core, with the same fifteen measurements on both.",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "revision_inferred": true
+  },
+  "payload": "{\"command\":\"demo/tools/record/proof-capi-arch.sh\",\"cast\":\"https://asciinema.org/a/qKmoAREJtuVC2hej\",\"poster\":\"/proofs/c-abi.png\",\"video_bytes\":439689}",
+  "content_hash": "sha256:8b2ac00d76dd7af4a727393ea695d30a2e5291bc63a18cf6eee78a0e21ecfbfe",
+  "establishes": [
+    {
+      "part": "esp32-c6",
+      "cell": "emu"
+    },
+    {
+      "part": "nrf52840",
+      "cell": "emu"
+    },
+    {
+      "part": "stm32f4",
+      "cell": "emu"
+    }
+  ],
+  "object": {
+    "path": "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c-abi/20261201-233400.mp4",
+    "bytes": 439689,
+    "digest": "sha256:083c8987ed3723758f9408ab35d78f44fea4e99cc9ee4f70ad7338cb7ebe7750"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "activity": "bench",
+  "subject": "volume-sweep",
+  "platform": "host",
+  "revision": "e75ef78",
+  "created": "2026-12-01T23:37:54Z",
+  "class": "partial",
+  "claim": "a point read costs 1.46us at 1000 records and 1.13us at 10000",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "sizes": [
+      1000,
+      10000
+    ],
+    "profile": "release",
+    "samples": 51,
+    "medium_from": "verify/region/check.sh"
+  },
+  "payload": "{\"commit\":\"e75ef78\",\"dirty\":false,\"profile\":\"release\",\"samples\":51,\"units\":{\"medium\":\"bytes\",\"time\":\"microseconds\"},\"unix_seconds\":1796168274,\"volumes\":[{\"open_us\":0.375,\"point_read_accesses\":25,\"point_read_medium_bytes\":2785,\"point_read_us\":1.458,\"query_answers\":101,\"query_medium_bytes\":577701,\"query_us\":179.958,\"records\":1000,\"region_bytes\":4962304,\"scattered_answers\":1000,\"scattered_medium_bytes\":577701,\"scattered_us\":225.375,\"volume_bytes\":485019,\"write_medium_bytes\":482,\"write_us\":7.707999999999999},{\"open_us\":0.5419999999999999,\"point_read_accesses\":75,\"point_read_medium_bytes\":7079,\"point_read_us\":1.125,\"query_answers\":1001,\"query_medium_bytes\":8317376,\"query_us\":1332.833,\"records\":10000,\"region_bytes\":11874304,\"scattered_answers\":10000,\"scattered_medium_bytes\":8317376,\"scattered_us\":1433.25,\"volume_bytes\":4931941,\"write_medium_bytes\":483,\"write_us\":4.459}]}",
+  "content_hash": "sha256:17686b8274758aca7ead6568b5c09cdb45c05ff638aee0df6bc29c0e350d6542"
+}

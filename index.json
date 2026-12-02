@@ -1,6 +1,6 @@
 {
   "format": "corpus-hub/0.3",
-  "digest": "859ce6ceef85d13bb2c2d40b6488fe40624985dc10d69bbadc59c6b8b248e570",
+  "digest": "70a8b86773c16c596a6a7b91795c2c61af479254195bcf3289b57c3c24937371",
   "export": "https://raw.githubusercontent.com/ktema-systems/corpus-board/main/export",
   "holds": [
     "vol",
@@ -119,6 +119,13 @@
       "url": "https://github.com/ktema-systems/ktema-hub/releases/download/v0/medium-20261121-115237.txt",
       "sha256": "sha256:35421ec59e9ccaacf2a7c9275d2c1a1ba88a66ef21fc06941a822b91429ec65d",
       "bytes": 5308
+    },
+    {
+      "kind": "bench",
+      "name": "medium-20261202-003749.txt",
+      "url": "https://github.com/ktema-systems/ktema-hub/releases/download/v0/medium-20261202-003749.txt",
+      "sha256": "sha256:3b1e12438f384229ec17dd52dd6245538f3e94982f40ac56107f9860db3a8d41",
+      "bytes": 5945
     },
     {
       "kind": "demo",
