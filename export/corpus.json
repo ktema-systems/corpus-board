@@ -1,7 +1,7 @@
 {
   "format": "ktema-corpus/0.4",
-  "revision": "67efb0b",
-  "digest": "sha256:70a8b86773c16c596a6a7b91795c2c61af479254195bcf3289b57c3c24937371",
+  "revision": "01f5f48+",
+  "digest": "sha256:1dd50bd09a223160d977896816cc8775cdd9e93dfe056d7c7abb2aebbad9d56a",
   "properties": [
     {
       "id": "record-on-the-machine",
@@ -659,6 +659,24 @@
       "claim": "one point read asks the medium for 1 framing and 3 fact reads at 64 records and at 11172; a listing asks for 0",
       "content_hash": "sha256:713a2fb0ea406d1773f14f156ebd6abb73a68355e30c5c7f54bfbe91ab9333ca",
       "kind": "fact"
+    },
+    {
+      "key": "demo/01f5f48/host/aarch64/2026-12-02T09:00:00Z",
+      "activity": "demo",
+      "subject": "aarch64",
+      "platform": "host",
+      "revision": "01f5f48",
+      "created": "2026-12-02T09:00:00Z",
+      "class": "exhaustive",
+      "claim": "on an aarch64 Linux host, the record engine initializes a volume, writes a fact, and reads it back at the address the write computed",
+      "content_hash": "sha256:9ae20614d18fc4723a38db4f9a3953e541d8cd75b14910085a0c10d724d256ea",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "aarch64",
+          "cell": "hw"
+        }
+      ]
     }
   ],
   "bench": [
@@ -3063,8 +3081,10 @@
           {
             "kind": "hw",
             "state": "established",
-            "provisional": true,
-            "records": []
+            "provisional": false,
+            "records": [
+              "demo/01f5f48/host/aarch64/2026-12-02T09:00:00Z"
+            ]
           },
           {
             "kind": "emu",
@@ -3166,6 +3186,10 @@
   },
   "documents": [
     {
+      "path": "aarch64.md",
+      "text": "---\ntitle: \"The engine on a Pi 5\"\ndescription: >-\n  The aarch64 build on a Raspberry Pi 5, used as a plain Linux host: a volume is initialized, a\n  fact is written, and the fact is read back at the address the write computed.\nktma:\n  order: 6\n  line: \"record-on-the-machine\"\n  kind: \"device\"\n  products: [\"Ktema\"]\n  platforms: [\"host\"]\n  establishes: { part: aarch64, cell: hw }\n  claim: >-\n    On an aarch64 Linux host, the record engine initializes a volume, writes a fact, and reads it\n    back at the address the write computed.\n  evidence: \"The engine, as the Kleis CLI carries it, on the Pi 5's own aarch64 Linux.\"\n  source: \"tools/robot.sh shell\"\n---\n\n## What ran\n\nThe aarch64 build of the record engine, carried by `kleis 0.1.0`, on a Raspberry Pi 5 running its\nown Debian. The machine is the robot's, used here as a host: this run moves no joint and reads no\nservo.\n\n## The run\n\n```\nkleis -p /tmp/ktema-aarch64 init\nok: volume at /tmp/ktema-aarch64/.ktema, format 0.1, 0 facts\n\nkleis -p /tmp/ktema-aarch64 write '{\"schema\":\"klet/demo/1\",\"machine\":\"spiderpi\",\"arch\":\"aarch64\"}'\n{\"ok\":true,\"hash\":\"0002kh87o2if5cg5iy3j686s4le2uq6sr2w55me3f328r3jp17h4bg1y857j\"}\n\nkleis -p /tmp/ktema-aarch64 records\n{\"at\":1796214374114804066,\"bytes\":62,\"content\":\"{\\\"schema\\\":\\\"klet/demo/1\\\",\\\"machine\\\":\\\"spiderpi\\\",\\\"arch\\\":\\\"aarch64\\\"}\",\"id\":\"0002kh87o2if5cg5iy3j686s4le2uq6sr2w55me3f328r3jp17h4bg1y857j\",\"kind\":\"fact\",\"origin\":\"kleis\"}\n```\n\nThe address is the one the writer computed. A reader with the volume and the specification lands\non the same record.\n\n## What it covers\n\nThe `aarch64-unknown-linux-gnu` cell: a run recorded on the part, not under emulation. The record\nis a host record, so the page states what the part does with no device attached.\n"
+    },
+    {
       "path": "address-in-gates.md",
       "text": "---\ntitle: \"Address derivation in gates\"\ndescription: >-\n  The die stops checking values a host computed and derives the address itself, so the fabric is a\n  second implementation of the address form rather than a checker of the host’s answer.\nktma:\n  order: 14\n  line: \"second-reader\"\n  products: [\"Ktema\"]\n  platforms: [\"fpga\"]\n  claim: >-\n    The address a record is filed under is recomputed from the record in gates, with no processor\n    in the path.\n---\n\n## Purpose\n\nTo establish that the address form is small enough to exist twice: a record and its address both recomputed in gates, so a disagreement is visible without a processor to explain it.\n\n## Procedure\n\n1. Derive the content hash and the base-11172 address from the record, in the fabric.\n2. Hand the die a record and the address the host derived, and compare the two.\n3. Change one byte of the record and confirm the die derives another address.\n4. Report the resources and the clock the design takes on the part.\n\n## Preconditions\n\n- The derivation as a new top in the demonstration directory, never in the standard RTL.\n- A record set whose addresses both sides derive.\n\n## Deliverable\n\nA take of the die deriving addresses, with the resources and the timing beside the disagreement.\n\n## Verification\n\nA gate-level recomputation compared with the host.\n"
     },
@@ -3215,7 +3239,7 @@
     },
     {
       "path": "robot.md",
-      "text": "---\ntitle: \"The walk, recorded end to end\"\ndescription: >-\n  A walking robot as the room a device answers in: every step, sensor reading and phone reach\n  recorded at one address.\nktma:\n  order: 18\n  line: \"cockpit-over-the-record\"\n  products: [\"Kletos\"]\n  platforms: [\"browser\", \"host\"]\n  claim: >-\n    A walk's steps, sensor readings and phone reaches resolve at one address, and an audit that\n    never met the robot finds them.\n---\n\n## Purpose\n\nTo establish the whole stack in one room: a machine whose work, the readings it acted on, and the limits it was given are one record, watchable while it walks and answerable afterwards without the robot.\n\n## Procedure\n\n1. Run the engine on the robot's host and record a walk as facts, intents and hints.\n2. Serve the cockpit over that same volume, so the walk is visible while it happens.\n3. Cut the link mid-walk, keep recording, and restore it.\n4. Ask one address afterwards from a machine that never met the robot.\n\n## Preconditions\n\n- The robot host's first saved dataset, since the cockpit reads mock data today.\n- A recording of the walk that a reader can follow beside the page.\n\n## Deliverable\n\nA recorded walk with the cockpit beside it, and one address asked after the fact.\n\n## Verification\n\nA recorded walk, audited offline.\n"
+      "text": "---\ntitle: \"The session, recorded end to end\"\ndescription: >-\n  A session on the SpiderPi Pro: every command penned on the device at its own address, and read\n  afterwards on a machine that never observed the robot.\nktma:\n  order: 18\n  line: \"cockpit-over-the-record\"\n  kind: \"device\"\n  products: [\"Kletos\"]\n  platforms: [\"host\"]\n  claim: >-\n    Every command a session issues is penned at an address, refused or accepted, and a machine that\n    never met the robot reads them back.\n  evidence: \"The device's own volume, copied and read on a host.\"\n  source: \"tools/robot.sh\"\n---\n\n## What ran\n\nA session on the SpiderPi Pro, a Raspberry Pi 5 with the vendor's own controller. The joint motor\npower stays disconnected, so the run measures the command path and the record path rather than\nlocomotion.\n\n## The session\n\n| Command | Outcome | Address |\n|---|---|---|\n| `SetSonarRGB 0 0 255` | accepted | `0001927yc6sd1n15r629q1u710i3dg6m403y28l8l103o3b02qe59t3xu430` |\n| `StopActionGroup` | accepted | `00087c83z67o5i05o45tg4rh02c06l4ob2ct33h8k47vj0iz1j00ju2cp0zj` |\n| `Move 1 1 0 8 3` | refused `JOINT_POWER_OFF` | `00026y43h7i417j1jc3a463s8gw5w33ur8l306g0lq1lu71x3f65ow09u4mz` |\n\nThe refusal is an outcome and is recorded as one, so a robot that did nothing can be told from a\nrobot that was never asked.\n\n## The volume\n\n`klet-record` writes the volume beside the engine on the device. The session left twenty records:\nthe commands above, and one observation that states the joints are unpowered. The observation is\ncontent-addressed, so an idle robot writes nothing.\n\n## The read\n\n```\nklet records --volume .robot-volume --bin kleis --from 17 --limit 3\n{\"records\":[{\"at\":1796213868044411817,\"bytes\":132,\"content\":\"{...SetSonarRGB...}\",\"kind\":\"fact\",\"label\":\"0001927y...\"},\n            {\"at\":1796213868566678196,\"bytes\":119,\"content\":\"{...StopActionGroup...}\",\"kind\":\"fact\",\"label\":\"00087c83...\"},\n            {\"at\":1796213868773088166,\"bytes\":151,\"content\":\"{...Move refused...}\",\"kind\":\"fact\",\"label\":\"00026y43...\"}],\n \"total\":20}\n```\n\nThe volume was copied off the robot first. The process that read it never observed the machine,\nwhich is what an audit does.\n\n## What it does not cover\n\nThe walk. With the joints unpowered the controller answers no posture, so a step has no observed\nposition and the record carries none. The link-cut case also waits: nothing changes while the\njoints are still, so a cut accumulates no new observation. And a command refused against the\nmanifest reads nothing, so its record cites no observation; only a command that read the machine\ncarries that citation today.\n"
     },
     {
       "path": "rtos-module.md",

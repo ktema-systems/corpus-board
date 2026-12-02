@@ -1,0 +1,24 @@
+{
+  "activity": "demo",
+  "subject": "aarch64",
+  "platform": "host",
+  "revision": "01f5f48",
+  "created": "2026-12-02T09:00:00Z",
+  "class": "exhaustive",
+  "claim": "on an aarch64 Linux host, the record engine initializes a volume, writes a fact, and reads it back at the address the write computed",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "binary": "kleis 0.1.0",
+    "revision_inferred": true
+  },
+  "payload": "{\n  \"host\": \"Raspberry Pi 5\",\n  \"arch\": \"aarch64\",\n  \"binary\": \"kleis 0.1.0\",\n  \"volume_format\": \"0.1\",\n  \"address\": \"0002kh87o2if5cg5iy3j686s4le2uq6sr2w55me3f328r3jp17h4bg1y857j\",\n  \"bytes\": 62\n}",
+  "content_hash": "sha256:9ae20614d18fc4723a38db4f9a3953e541d8cd75b14910085a0c10d724d256ea",
+  "establishes": [
+    {
+      "part": "aarch64",
+      "cell": "hw"
+    }
+  ]
+}
