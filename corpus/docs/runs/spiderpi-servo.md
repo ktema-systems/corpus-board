@@ -1,27 +1,28 @@
 ---
-title: "The engine on the robot's Pi 5"
+title: "The SpiderPi Pro, recorded on its own Pi 5"
 description: >-
-  The aarch64 build on the SpiderPi's own Raspberry Pi 5, used as the robot: a volume written and
-  read back, the controller's battery and IMU measured, and the joint bus answering nothing while
-  the rail is off.
+  The engine on the SpiderPi's own Raspberry Pi 5, the controller's battery and IMU measured, the
+  cockpit's commands penned at their addresses, and the joint bus answering nothing while the rail
+  is off.
 ktma:
   kind: "run"
   line: "record-on-the-machine"
   id: "aarch64"
-  products: ["Ktema"]
+  products: ["Ktema", "Kletos"]
   platforms: ["host"]
   command: "demo/tools/record/robot-session.sh"
   href: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-robot/20261203-1319.mp4"
-  poster: "/proofs/robot-servo.png"
+  poster: "/proofs/spiderpi-pro.webp"
   posterAlt: >-
-    A terminal on the Pi: the host line, the battery and IMU measured, the pose command, and fifteen
-    joint reads marked no answer with their addresses.
+    The SpiderPi Pro: a black six-legged robot with a six-joint arm and gripper, pink accents at the
+    joints, on a white background.
   video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-robot/20261203-1319.mp4"
 ---
 
-The engine on the SpiderPi's own Raspberry Pi 5, used as the robot's brain rather than a bench host.
-The host is a plain aarch64 Debian. The controller is on and answers; the joint rail is off. The
-host run and the joint run are one page because they are one machine.
+The SpiderPi Pro is a Raspberry Pi 5 with the vendor's own controller. The engine runs on the Pi
+itself, as the robot's brain rather than a bench host, and the host is a plain aarch64 Debian. The
+controller answers; the joint rail is off. One take writes and reads the volume and measures the
+controller and the joint bus; another drives the cockpit's commands.
 
 ## The host
 
@@ -49,6 +50,19 @@ emulation.
 The battery and IMU are the controller's own reports. The pose is what the controller was told, not
 what the joints did.
 
+## The cockpit
+
+Each command below was driven through the vendor's controller and penned at its own address. The
+take that shows them is [the earlier recording](https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-robot/20261202-133600.mp4).
+
+| Command | Outcome | Address |
+|---|---|---|
+| `SetSonarRGB 0 0 255` | accepted | `00074f76274v05n6gx8cr4ns0pi3ru7i26p02ge6ri2o52e470a6li4sv83e` |
+| `StopActionGroup` | accepted | `0007003sh10e4fg6p36ew8ft3wh1ch0aj7lm3654gn1cv8431cx1ls77e0p0` |
+| `Move 1 1 0 8 3` | refused `JOINT_POWER_OFF` | `0005cu3dd06r5266ax3vh76c71p4ea2g58ce6u21246nv8am3317no6zm5g7` |
+
+A refusal is recorded as an outcome at its own address, so it is not mistaken for a command that was never run.
+
 ## The joints
 
 Position, VIN, and temperature were requested for joints 21 through 25, fifteen reads in all, and
@@ -74,11 +88,13 @@ asked.
 | 25 | VIN | `00012572b3po5v12j75vs72l3t165230a6db4og12a6e45ey6ru67u72e1h3` |
 | 25 | temperature | `0008e28058b82s34fh4830214ys0ky8ju3iv2gr2m456j3yo5ao2467lh6aw` |
 
-The run is one script on the Pi. It writes each reading with `kleis`, reads the volume back, and
-prints the table above.
+One script on the Pi drives both takes: it writes each reading with `kleis`, reads the volume back,
+and prints the tables.
 
 ## What it does not cover
 
-The joint rail. With the rail on, the same three reads return the position in pulse, the VIN in mV,
-and the temperature in degrees Celsius, and the record carries those values at the same addresses.
-The walk waits for the rail, and so does any claim about locomotion.
+With the rail on, the same three reads return the position in pulse, the VIN in mV, and the
+temperature in degrees Celsius, and the record carries those values at the same addresses. Until
+then the walk is unobserved, and so is any claim about locomotion. The link-cut case also waits:
+nothing changes while the joints are still, so a cut accumulates no new observation. A command
+refused against the manifest reads nothing, so its record cites no observation.
