@@ -107,10 +107,11 @@ kleis -p /tmp/ktema-aarch64 records
   </p>
 </section>
 
-<h2>What it does not cover</h2>
-
-<p>
-  The joint rail. With the rail on, the same three reads return the position in pulse, the VIN in
-  mV, and the temperature in degrees Celsius, and the record carries those values at the same
-  addresses. The walk waits for the rail, and so does any claim about locomotion.
-</p>
+<section class="bench__fit">
+  <h2>What it does not cover</h2>
+  <p>
+    The joint rail. With the rail on, the same three reads return the position in pulse, the VIN in
+    mV, and the temperature in degrees Celsius, and the record carries those values at the same
+    addresses. The walk waits for the rail, and so does any claim about locomotion.
+  </p>
+</section>
