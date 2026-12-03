@@ -7,6 +7,7 @@ description: >-
 ktma:
   kind: "run"
   line: "record-on-the-machine"
+  id: "aarch64"
   products: ["Ktema"]
   platforms: ["host"]
   command: "demo/tools/record/robot-session.sh"
