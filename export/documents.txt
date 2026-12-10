@@ -10,13 +10,14 @@ kernel-seam.md
 medium-image.md
 outside-the-alphabet.md
 reader-check.md
-robot.md
 rtos-module.md
-runs.md
 runs/c-abi.md
+runs/c6-cut.md
+runs/c6.md
 runs/device.md
 runs/faults.md
 runs/region.md
 runs/smoke.md
+runs/spiderpi-servo.md
 two-readers.md
 witness.md

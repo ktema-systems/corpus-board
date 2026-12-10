@@ -4,17 +4,17 @@ description: >-
   The same C test body linked from C and run under QEMU on a Cortex-M4 and a RISC-V core, with the
   same fifteen measurements on both.
 ktma:
+  kind: "run"
+  line: "attaches-to-what-a-team-ships"
+  products: ["Ktema"]
+  platforms: ["host"]
   command: "demo/tools/record/proof-capi-arch.sh"
-  establishes:
-    - { part: esp32-c6, cell: emu }
-    - { part: nrf52840, cell: emu }
-    - { part: stm32f4, cell: emu }
-  href: "https://asciinema.org/a/qKmoAREJtuVC2hej"
+  href: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c-abi/20261201-233400.mp4"
   poster: "/proofs/c-abi.png"
   posterAlt: >-
     A terminal replaying the C surface on a Cortex-M4 and on a RISC-V core: both report the same
     fifteen measurements, ending with PASS: C surface round trip.
-  video: "/proofs/c-abi.mp4"
+  video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c-abi/20261201-233400.mp4"
 ---
 
 The C test body is shared: verify/capi/test.c is 2,182 lines, and only the platform hooks and the linker script differ. The session links it for a Cortex-M4 and for a RISC-V core, runs both under QEMU, and compares the measurement lines.

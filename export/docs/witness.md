@@ -12,9 +12,6 @@ ktma:
   kind: "video"
   products: ["Ktema"]
   platforms: ["bare-metal", "fpga"]
-  establishes:
-    part: esp32-s3
-    cell: hw
   claim: >-
     A record set written by a part with no operating system is recomputed by a second reader on a
     die, and survives the power cut.
