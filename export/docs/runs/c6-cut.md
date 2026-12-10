@@ -10,8 +10,8 @@ ktma:
   platforms: ["bare-metal"]
   command: "verify/c6/cut.sh"
   source: "verify/c6"
-  href: "https://asciinema.org/a/LH4iCu9MY6Vno2mR"
-  video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c6-cut/20261210-023629.mp4"
+  href: "https://asciinema.org/a/9AEGofoKPedipAZp"
+  video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c6-cut/20261210-024728.mp4"
   poster: "/proofs/c6-cut.png"
   posterAlt: >-
     A terminal running the cut: the board writes record after record, the hub switches its power
