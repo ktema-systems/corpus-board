@@ -1,0 +1,31 @@
+{
+  "activity": "verify",
+  "subject": "pkg",
+  "platform": "host",
+  "revision": "75149c6",
+  "created": "2026-12-09T23:41:14Z",
+  "class": "exhaustive",
+  "claim": "the C package builds for 3 of 4 available targets; no artifact for xtensa-esp32s3-none-elf",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "declaration": "corpus/coverage.json"
+  },
+  "payload": "[{\"artifact\":\"ktema-capi-0.1-abi7-x86_64-unknown-linux-gnu.tar.gz\",\"id\":\"x86_64-unknown-linux-gnu\",\"sha256\":\"a0a0949c22aaa3c2399b7f0820340aba4747ddba69a8ec3353b4dd481d2e133b\",\"state\":\"built\"},{\"artifact\":\"ktema-capi-0.1-abi7-aarch64-unknown-linux-gnu.tar.gz\",\"id\":\"aarch64-unknown-linux-gnu\",\"sha256\":\"744a07b622d5a6e9c33bb904471c8bf6f0f895797c8354da59a282968f2cf3a2\",\"state\":\"built\"},{\"id\":\"xtensa-esp32s3-none-elf\",\"state\":\"absent\"},{\"artifact\":\"ktema-capi-0.1-abi7-riscv32imac-unknown-none-elf.tar.gz\",\"id\":\"riscv32imac-unknown-none-elf\",\"sha256\":\"e56d16f6c4453b5720ab0cfd4be9b9e67ec3dcdb0fe0f667de7f609e82b52d41\",\"state\":\"built\"}]",
+  "content_hash": "sha256:611b9cce8b81b483416bd142baea48fbcb8a98199626f74adf5bbb076c5ff04b",
+  "establishes": [
+    {
+      "part": "esp32-c6",
+      "cell": "pkg"
+    },
+    {
+      "part": "x86-64",
+      "cell": "pkg"
+    },
+    {
+      "part": "aarch64",
+      "cell": "pkg"
+    }
+  ]
+}

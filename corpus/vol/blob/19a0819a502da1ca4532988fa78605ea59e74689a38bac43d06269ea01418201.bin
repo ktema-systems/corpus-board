@@ -1,0 +1,27 @@
+{
+  "activity": "verify",
+  "subject": "spindle",
+  "platform": "host",
+  "revision": "75149c6",
+  "created": "2026-12-09T23:40:55Z",
+  "class": "exhaustive",
+  "claim": "the spindle scenario in a Linux x86-64 container under emulation writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "scenario": "verify/audit/fixtures/spindle.txt",
+    "pinned_from": "verify/c6/check.sh",
+    "runner": "linux/amd64",
+    "image": "rust:1-slim"
+  },
+  "payload": "scenario spindle\nseed 7\nformat 0.1\nstep 1 provision: key from line-a\nstep 2 tick: clock 0 s\nstep 3 record: bore-1 is 0000683u22nr1kv85l1la27387o61y0u84bh2j75th1qy4mi1mv8gb4qy7az, 8 fields, origin line/a/cmm\nstep 4 sign: bore-1 attested, at 0012xa6xa7s562o0fw7xg51i3gq0kh84w2jz8db5k282p5xe23355850i7w3\nstep 5 intent: disp-1 from bore-1\nstep 6 claim: disp-1 by quality/a\nstep 7 tick: clock 3600 s\nstep 8 record: bore-2 is 0010q27rx0vn2b569i4ha5xy5rh0gr6bp00p0po4co8d73vz4tj1uu56e1pb, 8 fields, origin line/a/cmm\nstep 9 conclude: disp-1 produced 00105l17z05v2t308b4xw2p18j78503w404i3am6oz2zg7v21241ia2q05p4\nstep 10 tick: clock 3660 s\nstep 11 record: fixture-1 is 0003dc4qc4mv5y30v91j53fg6k66vf26c5go13n4il4sb1cc21j89k6ye0zg, 4 fields, origin line/a/metrology\nstep 12 count: 5 records\nstep 13 read-fact bore-1: 119 bytes\nstep 13 read-fact bore-1: 3 medium reads, expected 3, PASS\nstep 14 list: 5 keys\nstep 15 query 0..7200 s origin *: 5 records, expected 5, PASS\nstep 16 flush: ok\nstep 17 checkpoint: checkpoint/0 claims 6 records, at 0002xi6c077w62z4hf43o3gm0lc7ze4ch54r7o92kg46209x4lb62y1im67i\nstep 18 flush: ok\nrecords 6\ndigest 0x1a0dc56456e0d569\nsummary steps 18 failures 0 records 6 seconds 3660\nregion 9514 of 65536 bytes used, 22 keys\nlog ends: the log ends where the last complete entry did\nboot: 0 entries walked, log ends the log ends where the last complete entry did, closed stop\nverdict PASS",
+  "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+  "target": "x86_64-unknown-linux-gnu",
+  "establishes": [
+    {
+      "part": "x86-64",
+      "cell": "emu"
+    }
+  ]
+}

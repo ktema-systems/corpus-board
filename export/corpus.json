@@ -1,7 +1,7 @@
 {
   "format": "ktema-corpus/0.4",
-  "revision": "a511f2e+",
-  "digest": "sha256:052837eef259258327c64db1dacd745ed220c1f99b97495c17692e9a0ec0c510",
+  "revision": "f399315+",
+  "digest": "sha256:328488909b9e63cc4ac155598054a6e74ac1f67078fa3acbb680fba782941632",
   "properties": [
     {
       "id": "record-on-the-machine",
@@ -16,7 +16,8 @@
       "title": "The medium survives the cut",
       "states": "The rail is cut in the middle of a write and the volume opens; nothing appears at an address the writer did not put there, and a reader who never held the device answers from the bytes it left.",
       "subjects": [
-        "esp32s3_fpga-litewing_icesugarpro-witness"
+        "esp32s3_fpga-litewing_icesugarpro-witness",
+        "c6-cut"
       ]
     },
     {
@@ -86,7 +87,8 @@
       "esp32s3_fpga-litewing_icesugarpro-witness"
     ],
     "medium-survives-the-cut": [
-      "esp32s3_fpga-litewing_icesugarpro-witness"
+      "esp32s3_fpga-litewing_icesugarpro-witness",
+      "c6-cut"
     ],
     "second-reader": [
       "esp32s3_fpga-litewing_icesugarpro-witness",
@@ -677,6 +679,454 @@
           "cell": "hw"
         }
       ]
+    },
+    {
+      "key": "verify/6586d1d+/bare-metal/c6/2026-12-09T23:23:17Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "6586d1d+",
+      "created": "2026-12-09T23:23:17Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures, folding to 0x1a0dc56456e0d569, over a 65536-byte region with 9514 used",
+      "content_hash": "sha256:239c483cd2c1b18ec96a7d713b1020ac8a1e81e132082159d69723c35385d4aa",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/6586d1d+/host/coverage/2026-12-09T23:23:59Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "6586d1d+",
+      "created": "2026-12-09T23:23:59Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 13 cells stated as established, 8 impossible, and 56 reachable with no record yet",
+      "content_hash": "sha256:08656209997dadab09b08441c555e5ebddf3969699d1815d0648dfcd36a2183d",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/6586d1d+/bare-metal/c6/2026-12-09T23:24:54Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "6586d1d+",
+      "created": "2026-12-09T23:24:54Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures, folding to 0x1a0dc56456e0d569, over a 65536-byte region with 9514 used",
+      "content_hash": "sha256:f2726b2617bfd20802771782aa1e0fec3cc6a80556067ed9d8345ef36949d184",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/e7e18e7+/host/pkg/2026-12-09T23:35:16Z",
+      "activity": "verify",
+      "subject": "pkg",
+      "platform": "host",
+      "revision": "e7e18e7+",
+      "created": "2026-12-09T23:35:16Z",
+      "class": "exhaustive",
+      "claim": "the C package builds for 3 of 4 available targets; no artifact for xtensa-esp32s3-none-elf",
+      "content_hash": "sha256:ca8c7405b4d77e5828ded5e7abdc57dd7eb28cefee62d667d0ded76b8d2afa67",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "pkg"
+        },
+        {
+          "part": "x86-64",
+          "cell": "pkg"
+        },
+        {
+          "part": "aarch64",
+          "cell": "pkg"
+        }
+      ]
+    },
+    {
+      "key": "verify/e7e18e7+/host/coverage/2026-12-09T23:35:24Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "e7e18e7+",
+      "created": "2026-12-09T23:35:24Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 13 cells stated as established, 8 impossible, and 56 reachable with no record yet",
+      "content_hash": "sha256:7be54903fae3d43a0d30606b7b02cfb367914b53ea58f8e49c58e975c8887932",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/e0707fd+/host/spindle/2026-12-09T23:38:26Z",
+      "activity": "verify",
+      "subject": "spindle",
+      "platform": "host",
+      "revision": "e0707fd+",
+      "created": "2026-12-09T23:38:26Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on the host writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+      "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+      "target": "aarch64-apple-darwin",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/e0707fd+/host/spindle/2026-12-09T23:38:35Z",
+      "activity": "verify",
+      "subject": "spindle",
+      "platform": "host",
+      "revision": "e0707fd+",
+      "created": "2026-12-09T23:38:35Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario in a Linux aarch64 container writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+      "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+      "target": "aarch64-unknown-linux-gnu",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "aarch64",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/e0707fd+/host/spindle/2026-12-09T23:38:43Z",
+      "activity": "verify",
+      "subject": "spindle",
+      "platform": "host",
+      "revision": "e0707fd+",
+      "created": "2026-12-09T23:38:43Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario in a Linux x86-64 container under emulation writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+      "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "x86-64",
+          "cell": "emu"
+        }
+      ]
+    },
+    {
+      "key": "verify/e0707fd+/host/coverage/2026-12-09T23:38:49Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "e0707fd+",
+      "created": "2026-12-09T23:38:49Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 13 cells stated as established, 8 impossible, and 56 reachable with no record yet",
+      "content_hash": "sha256:8fab9beed64dc572b100a1a77f867a8632f6562569848882ce7b8e7aca7079c0",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/b7db932/bare-metal/c6/2026-12-09T23:40:22Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "b7db932",
+      "created": "2026-12-09T23:40:22Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures, folding to 0x1a0dc56456e0d569, over a 65536-byte region with 9514 used",
+      "content_hash": "sha256:f2726b2617bfd20802771782aa1e0fec3cc6a80556067ed9d8345ef36949d184",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/75149c6/host/spindle/2026-12-09T23:40:43Z",
+      "activity": "verify",
+      "subject": "spindle",
+      "platform": "host",
+      "revision": "75149c6",
+      "created": "2026-12-09T23:40:43Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on the host writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+      "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+      "target": "aarch64-apple-darwin",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/75149c6/host/spindle/2026-12-09T23:40:50Z",
+      "activity": "verify",
+      "subject": "spindle",
+      "platform": "host",
+      "revision": "75149c6",
+      "created": "2026-12-09T23:40:50Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario in a Linux aarch64 container writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+      "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+      "target": "aarch64-unknown-linux-gnu",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "aarch64",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/75149c6/host/spindle/2026-12-09T23:40:55Z",
+      "activity": "verify",
+      "subject": "spindle",
+      "platform": "host",
+      "revision": "75149c6",
+      "created": "2026-12-09T23:40:55Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario in a Linux x86-64 container under emulation writes 6 records in 18 steps and folds to 0x1a0dc56456e0d569, the digest the device tier pins",
+      "content_hash": "sha256:340b9f68be1040fc47325ec1fc9bd484d2cff8a4abb6077f506c7152a6551dc7",
+      "target": "x86_64-unknown-linux-gnu",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "x86-64",
+          "cell": "emu"
+        }
+      ]
+    },
+    {
+      "key": "verify/75149c6/host/pkg/2026-12-09T23:41:14Z",
+      "activity": "verify",
+      "subject": "pkg",
+      "platform": "host",
+      "revision": "75149c6",
+      "created": "2026-12-09T23:41:14Z",
+      "class": "exhaustive",
+      "claim": "the C package builds for 3 of 4 available targets; no artifact for xtensa-esp32s3-none-elf",
+      "content_hash": "sha256:611b9cce8b81b483416bd142baea48fbcb8a98199626f74adf5bbb076c5ff04b",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "pkg"
+        },
+        {
+          "part": "x86-64",
+          "cell": "pkg"
+        },
+        {
+          "part": "aarch64",
+          "cell": "pkg"
+        }
+      ]
+    },
+    {
+      "key": "verify/75149c6+/host/coverage/2026-12-09T23:41:22Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "75149c6+",
+      "created": "2026-12-09T23:41:22Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 13 cells stated as established, 8 impossible, and 56 reachable with no record yet",
+      "content_hash": "sha256:cd34e0740d9a630b6cbb8b4507006974a039d36aa2d239b2ce622ec016bb8e84",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/1e5d23e+/bare-metal/c6/2026-12-10T00:11:45Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "1e5d23e+",
+      "created": "2026-12-10T00:11:45Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures into the module's SPI flash, and the next boot reads all 6 back by address and folds to 0x1a0dc56456e0d569",
+      "content_hash": "sha256:e45acfb8e87914b3197d46704ce38282411b9c5d9725ccf4a7ee1ac18456ecd6",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        },
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        }
+      ]
+    },
+    {
+      "key": "verify/1e5d23e+/host/coverage/2026-12-10T00:12:08Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "1e5d23e+",
+      "created": "2026-12-10T00:12:08Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:8cdaa8c0da77a1a50168945cca65ea929c1633a02b2d703a8e554dc74811c7c1",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/27e2ac3/bare-metal/c6/2026-12-10T00:13:41Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "27e2ac3",
+      "created": "2026-12-10T00:13:41Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures into the module's SPI flash, and the next boot reads all 6 back by address and folds to 0x1a0dc56456e0d569",
+      "content_hash": "sha256:e45acfb8e87914b3197d46704ce38282411b9c5d9725ccf4a7ee1ac18456ecd6",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        },
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        }
+      ]
+    },
+    {
+      "key": "verify/27e2ac3+/host/coverage/2026-12-10T00:13:45Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "27e2ac3+",
+      "created": "2026-12-10T00:13:45Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:1f000f3a2262c01b794dc94902d85606429ace0b8642914d937a5080ba4edcfb",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/f4c21aa+/host/coverage/2026-12-10T00:46:05Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "f4c21aa+",
+      "created": "2026-12-10T00:46:05Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:aecf6a62e2d0bca367311b16d223a9ea124b55ebef0d4dacdcce34749059aa1a",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/e10192e+/host/coverage/2026-12-10T00:47:21Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "e10192e+",
+      "created": "2026-12-10T00:47:21Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:f1696b6c3643cb877ca404e7f094bd6f531a666f4c5158e18a3a55d50d8fe88d",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/2713a16/bare-metal/c6-cut/2026-12-10T00:49:02Z",
+      "activity": "verify",
+      "subject": "c6-cut",
+      "platform": "bare-metal",
+      "revision": "2713a16",
+      "created": "2026-12-10T00:49:02Z",
+      "class": "partial",
+      "claim": "a volume on an ESP32-C6 whose power is switched off mid-write opens on the next boot with 73 records, folding to 0x206a7e7b44491ec2, and every one of the 30 the reader saw named is among them",
+      "content_hash": "sha256:cde1cdea517d3f427dd99bc6763c8869bd729cf692892a03b81853eee1980381",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        },
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/2713a16+/host/coverage/2026-12-10T00:49:07Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "2713a16+",
+      "created": "2026-12-10T00:49:07Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:5a7a0a44b055635b24f2197bab307014405c0505a0efe26d13bde6f8e9742ca3",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/2713a16+/host/coverage/2026-12-10T00:49:39Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "2713a16+",
+      "created": "2026-12-10T00:49:39Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:87a1b17e93860462096f34f331169819c1678730f12d08c83020d61b856a9f08",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/a2f4018/bare-metal/c6/2026-12-10T00:50:51Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "a2f4018",
+      "created": "2026-12-10T00:50:51Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures into the module's SPI flash, and the next boot reads all 6 back by address and folds to 0x1a0dc56456e0d569",
+      "content_hash": "sha256:df76d0f88582f68460e4d86f6f1d22f9b1268e99a3a51b07942e3900a4ec9565",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/a2f4018+/bare-metal/c6-cut/2026-12-10T00:52:02Z",
+      "activity": "verify",
+      "subject": "c6-cut",
+      "platform": "bare-metal",
+      "revision": "a2f4018+",
+      "created": "2026-12-10T00:52:02Z",
+      "class": "partial",
+      "claim": "a volume on an ESP32-C6 whose power is switched off mid-write opens on the next boot with 73 records, folding to 0x206a7e7b44491ec2, and every one of the 30 the reader saw named is among them",
+      "content_hash": "sha256:978d9a5bbb2b604ad6fb71f0050e7817e71e81bf0a26a88543deb1e7772554cf",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        }
+      ]
+    },
+    {
+      "key": "verify/a2f4018+/host/coverage/2026-12-10T00:52:10Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "a2f4018+",
+      "created": "2026-12-10T00:52:10Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:79fff89e7819cae10ff332d79d4336fede27b61eb767ca10a81bdd4efadc402c",
+      "kind": "fact"
     }
   ],
   "bench": [
@@ -2528,9 +2978,9 @@
       }
     ],
     "counts": {
-      "established": 13,
-      "absent": 59,
-      "impossible": 12
+      "established": 14,
+      "absent": 55,
+      "impossible": 8
     },
     "targets": [
       {
@@ -2617,7 +3067,9 @@
         ],
         "established": [
           "pkg",
-          "emu"
+          "hw",
+          "emu",
+          "nor"
         ]
       },
       {
@@ -2753,12 +3205,25 @@
           {
             "kind": "pkg",
             "state": "established",
-            "provisional": true,
-            "records": []
+            "provisional": false,
+            "records": [
+              "verify/e7e18e7+/host/pkg/2026-12-09T23:35:16Z",
+              "verify/75149c6/host/pkg/2026-12-09T23:41:14Z"
+            ]
           },
           {
             "kind": "hw",
-            "state": "absent"
+            "state": "established",
+            "provisional": false,
+            "records": [
+              "verify/a2f4018/bare-metal/c6/2026-12-10T00:50:51Z",
+              "verify/27e2ac3/bare-metal/c6/2026-12-10T00:13:41Z",
+              "verify/1e5d23e+/bare-metal/c6/2026-12-10T00:11:45Z",
+              "verify/2713a16/bare-metal/c6-cut/2026-12-10T00:49:02Z",
+              "verify/6586d1d+/bare-metal/c6/2026-12-09T23:23:17Z",
+              "verify/6586d1d+/bare-metal/c6/2026-12-09T23:24:54Z",
+              "verify/b7db932/bare-metal/c6/2026-12-09T23:40:22Z"
+            ]
           },
           {
             "kind": "emu",
@@ -2782,7 +3247,14 @@
           },
           {
             "kind": "nor",
-            "state": "absent"
+            "state": "established",
+            "provisional": false,
+            "records": [
+              "verify/27e2ac3/bare-metal/c6/2026-12-10T00:13:41Z",
+              "verify/1e5d23e+/bare-metal/c6/2026-12-10T00:11:45Z",
+              "verify/2713a16/bare-metal/c6-cut/2026-12-10T00:49:02Z",
+              "verify/a2f4018+/bare-metal/c6-cut/2026-12-10T00:52:02Z"
+            ]
           }
         ]
       },
@@ -2943,45 +3415,6 @@
         ]
       },
       {
-        "id": "ice40",
-        "name": "iCE40 UP5K",
-        "note": "Upduino 3.1, the tagma decoder",
-        "class": "bare metal",
-        "target": null,
-        "cells": [
-          {
-            "kind": "pkg",
-            "state": "impossible"
-          },
-          {
-            "kind": "hw",
-            "state": "established",
-            "provisional": true,
-            "records": []
-          },
-          {
-            "kind": "emu",
-            "state": "impossible"
-          },
-          {
-            "kind": "rf",
-            "state": "impossible"
-          },
-          {
-            "kind": "bus",
-            "state": "absent"
-          },
-          {
-            "kind": "blk",
-            "state": "impossible"
-          },
-          {
-            "kind": "nor",
-            "state": "absent"
-          }
-        ]
-      },
-      {
         "id": "ecp5",
         "name": "ECP5-25F",
         "note": "iCESugar-Pro, the second reader",
@@ -3032,8 +3465,11 @@
           {
             "kind": "pkg",
             "state": "established",
-            "provisional": true,
-            "records": []
+            "provisional": false,
+            "records": [
+              "verify/e7e18e7+/host/pkg/2026-12-09T23:35:16Z",
+              "verify/75149c6/host/pkg/2026-12-09T23:41:14Z"
+            ]
           },
           {
             "kind": "hw",
@@ -3044,8 +3480,11 @@
           {
             "kind": "emu",
             "state": "established",
-            "provisional": true,
-            "records": []
+            "provisional": false,
+            "records": [
+              "verify/75149c6/host/spindle/2026-12-09T23:40:55Z",
+              "verify/e0707fd+/host/spindle/2026-12-09T23:38:43Z"
+            ]
           },
           {
             "kind": "rf",
@@ -3075,14 +3514,19 @@
           {
             "kind": "pkg",
             "state": "established",
-            "provisional": true,
-            "records": []
+            "provisional": false,
+            "records": [
+              "verify/e7e18e7+/host/pkg/2026-12-09T23:35:16Z",
+              "verify/75149c6/host/pkg/2026-12-09T23:41:14Z"
+            ]
           },
           {
             "kind": "hw",
             "state": "established",
             "provisional": false,
             "records": [
+              "verify/e0707fd+/host/spindle/2026-12-09T23:38:35Z",
+              "verify/75149c6/host/spindle/2026-12-09T23:40:50Z",
               "demo/01f5f48/host/aarch64/2026-12-02T09:00:00Z"
             ]
           },
@@ -3240,6 +3684,14 @@
     {
       "path": "runs/c-abi.md",
       "text": "---\ntitle: \"One test body, two architectures\"\ndescription: >-\n  The same C test body linked from C and run under QEMU on a Cortex-M4 and a RISC-V core, with the\n  same fifteen measurements on both.\nktma:\n  kind: \"run\"\n  line: \"attaches-to-what-a-team-ships\"\n  products: [\"Ktema\"]\n  platforms: [\"host\"]\n  command: \"demo/tools/record/proof-capi-arch.sh\"\n  href: \"https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c-abi/20261201-233400.mp4\"\n  poster: \"/proofs/c-abi.png\"\n  posterAlt: >-\n    A terminal replaying the C surface on a Cortex-M4 and on a RISC-V core: both report the same\n    fifteen measurements, ending with PASS: C surface round trip.\n  video: \"https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c-abi/20261201-233400.mp4\"\n---\n\nThe C test body is shared: verify/capi/test.c is 2,182 lines, and only the platform hooks and the linker script differ. The session links it for a Cortex-M4 and for a RISC-V core, runs both under QEMU, and compares the measurement lines.\n\nBoth report the same fifteen measurements, from the read path per record to the peak footprint inside a 65,536-byte arena. That is what architecture neutrality is worth once it is run rather than asserted.\n"
+    },
+    {
+      "path": "runs/c6-cut.md",
+      "text": "---\ntitle: \"The record a power cut leaves\"\ndescription: >-\n  The hub switches an ESP32-C6 off in the middle of its writing. The boot after the power\n  returns opens the volume and keeps every record the board had named.\nktma:\n  kind: \"run\"\n  line: \"medium-survives-the-cut\"\n  products: [\"Ktema\"]\n  platforms: [\"bare-metal\"]\n  command: \"verify/c6/cut.sh\"\n  source: \"verify/c6\"\n  href: \"/proofs/c6-cut.cast\"\n  poster: \"/proofs/c6-cut.png\"\n  posterAlt: >-\n    A terminal running the cut: the board writes record after record, the hub switches its power\n    off, and the boot after it reports the records it kept.\n---\n\nA tier that writes once and reads back shows that a volume is durable; it does not show what an interrupted write costs. This one writes record after record into the module's SPI flash and names each as it lands, and the hub switches the power off at an arbitrary moment of that work. The boot after the power returns opens the region by itself and reports what it kept.\n\nThe volume refuses when the region is full rather than retiring its oldest record, so the count after the cut is the set the part kept and not the newest few of a longer run. What the cut takes is the write in flight: every record the board named before the power went is still there, and the boot after it says so.\n\nThe board finds the hub port its bridge sits on from the hub's own listing, so a cable moved to another port does not move the check. It switches that port's power, not the machine's, which is what makes the cut land inside the work rather than between two runs.\n\nTwo limits belong with the numbers. The cut is one instant, and a run reports one of them, so this is a case rather than a sweep of cut points; the sweep is the region check on the host, where every byte of the last record is cut in turn. And the reader watches the board before the cut and after it rather than across it, because the port is gone while the power is, so the records written between the window and the cut are counted in the boot after it and were not named to the reader.\n"
+    },
+    {
+      "path": "runs/c6.md",
+      "text": "---\ntitle: \"The record in the part's own flash\"\ndescription: >-\n  The spindle scenario written into an ESP32-C6's SPI flash in one boot, and the next boot\n  answering with every record by address and the same digest, with nothing rerun.\nktma:\n  kind: \"run\"\n  line: \"record-on-the-machine\"\n  products: [\"Ktema\"]\n  platforms: [\"bare-metal\"]\n  command: \"verify/gate.sh c6\"\n  source: \"verify/c6\"\n  href: \"/proofs/c6.cast\"\n  poster: \"/proofs/c6.png\"\n  posterAlt: >-\n    A terminal running the C6 check: the board is flashed, the first boot writes the scenario\n    into the module's SPI flash, and the boot after it reports the six records it kept and the\n    digest both boots fold to.\n---\n\nThe first boot writes the scenario into a 64 KiB region of the module's SPI NOR. The boot after it runs no scenario: it opens that region, answers with all six records by the address they were written at, and folds them to the digest the writing boot reported. That is the question a compliance reader asks first, and a medium in RAM cannot answer it: the record outlives the process that wrote it, on the part, with no host in the loop.\n\nThe medium is the module's own external SPI flash. Every write goes through the region channel, so the part's rules are the ones the other tiers meet: an erase is a whole sector, a program is a whole word, and a byte outside the run keeps what it holds. The engine reads through a copy of the region taken at boot and kept in step with each write, because this part is not mapped into the address space the engine reads from. What a later boot opens is the flash.\n\nA reader who never held the board can still check the volume. The writing boot prints the region's bytes, and the count, the tail, the floor and the signature come back from the engine's own reader over those bytes alone, with no part of this stack in the path.\n\nThe region is erased before the run and the boot after it is orderly, so this page follows one volume from the write to the read and stops there. What an interrupted write costs is the cut page's case: the same board, the same medium, and the hub switching the power off in the middle of the work.\n\nThe console is the board's USB-to-UART bridge, so a report opened after a reset still reaches a reader, and the gate finds that port by the board's USB identity rather than by its name.\n"
     },
     {
       "path": "runs/device.md",

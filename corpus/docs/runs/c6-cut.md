@@ -1,0 +1,26 @@
+---
+title: "The record a power cut leaves"
+description: >-
+  The hub switches an ESP32-C6 off in the middle of its writing. The boot after the power
+  returns opens the volume and keeps every record the board had named.
+ktma:
+  kind: "run"
+  line: "medium-survives-the-cut"
+  products: ["Ktema"]
+  platforms: ["bare-metal"]
+  command: "verify/c6/cut.sh"
+  source: "verify/c6"
+  href: "/proofs/c6-cut.cast"
+  poster: "/proofs/c6-cut.png"
+  posterAlt: >-
+    A terminal running the cut: the board writes record after record, the hub switches its power
+    off, and the boot after it reports the records it kept.
+---
+
+A tier that writes once and reads back shows that a volume is durable; it does not show what an interrupted write costs. This one writes record after record into the module's SPI flash and names each as it lands, and the hub switches the power off at an arbitrary moment of that work. The boot after the power returns opens the region by itself and reports what it kept.
+
+The volume refuses when the region is full rather than retiring its oldest record, so the count after the cut is the set the part kept and not the newest few of a longer run. What the cut takes is the write in flight: every record the board named before the power went is still there, and the boot after it says so.
+
+The board finds the hub port its bridge sits on from the hub's own listing, so a cable moved to another port does not move the check. It switches that port's power, not the machine's, which is what makes the cut land inside the work rather than between two runs.
+
+Two limits belong with the numbers. The cut is one instant, and a run reports one of them, so this is a case rather than a sweep of cut points; the sweep is the region check on the host, where every byte of the last record is cut in turn. And the reader watches the board before the cut and after it rather than across it, because the port is gone while the power is, so the records written between the window and the cut are counted in the boot after it and were not named to the reader.
