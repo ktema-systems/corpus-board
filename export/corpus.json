@@ -1,7 +1,7 @@
 {
   "format": "ktema-corpus/0.4",
-  "revision": "f399315+",
-  "digest": "sha256:328488909b9e63cc4ac155598054a6e74ac1f67078fa3acbb680fba782941632",
+  "revision": "307f469+",
+  "digest": "sha256:b2dc9917568d53dff0ee9f58122b9acbeee758415e5c40f683b7a53ec7be8a35",
   "properties": [
     {
       "id": "record-on-the-machine",
@@ -1126,6 +1126,144 @@
       "class": "exhaustive",
       "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
       "content_hash": "sha256:79fff89e7819cae10ff332d79d4336fede27b61eb767ca10a81bdd4efadc402c",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/882b2fa/bare-metal/c6/2026-12-10T01:11:45Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "882b2fa",
+      "created": "2026-12-10T01:11:45Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on an ESP32-C6 with no operating system writes 6 records in 18 steps with 0 failures into the module's SPI flash, and the next boot reads all 6 back by address and folds to 0x1a0dc56456e0d569",
+      "content_hash": "sha256:e3cde71cd5e9dc89900f84bd0ad5299e22019c01c0fb20bf1a7540157f3530ec",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/882b2fa+/bare-metal/c6-cut/2026-12-10T01:12:42Z",
+      "activity": "verify",
+      "subject": "c6-cut",
+      "platform": "bare-metal",
+      "revision": "882b2fa+",
+      "created": "2026-12-10T01:12:42Z",
+      "class": "partial",
+      "claim": "a volume on an ESP32-C6 whose power is switched off mid-write opens on the next boot with 73 records, folding to 0x206a7e7b44491ec2, and every one of the 30 the reader saw named is among them",
+      "content_hash": "sha256:e32845184bc80d47a77854593be7a212249497d3f2b5f9658248b6e3f2e07f4f",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        }
+      ]
+    },
+    {
+      "key": "verify/5882c18+/bare-metal/c6/2026-12-10T01:14:02Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "5882c18+",
+      "created": "2026-12-10T01:14:02Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on a physical ESP32-C6 (part esp32c6 mac ac:eb:e6:d2:8a:68) writes 6 records in 18 steps with 0 failures into the module's SPI flash, and the next boot reads all 6 back by address and folds to 0x1a0dc56456e0d569",
+      "content_hash": "sha256:e3cde71cd5e9dc89900f84bd0ad5299e22019c01c0fb20bf1a7540157f3530ec",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/5882c18+/bare-metal/c6-cut/2026-12-10T01:15:15Z",
+      "activity": "verify",
+      "subject": "c6-cut",
+      "platform": "bare-metal",
+      "revision": "5882c18+",
+      "created": "2026-12-10T01:15:15Z",
+      "class": "partial",
+      "claim": "a volume on a physical ESP32-C6 (part esp32c6 mac ac:eb:e6:d2:8a:68) whose power is switched off mid-write opens on the next boot with 73 records, folding to 0x206a7e7b44491ec2, and every one of the 30 the reader saw named is among them",
+      "content_hash": "sha256:62e48c4db26f03177e07397c010838d587f879d50b2d297181f13adda27c40cc",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        }
+      ]
+    },
+    {
+      "key": "verify/5882c18+/host/coverage/2026-12-10T01:15:25Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "5882c18+",
+      "created": "2026-12-10T01:15:25Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:548cf971db38c2b96d3c98aa2d16f7ae3537eea88e063c8a208044da51a0bc6f",
+      "kind": "fact"
+    },
+    {
+      "key": "verify/307f469+/bare-metal/c6/2026-12-10T01:16:22Z",
+      "activity": "verify",
+      "subject": "c6",
+      "platform": "bare-metal",
+      "revision": "307f469+",
+      "created": "2026-12-10T01:16:22Z",
+      "class": "exhaustive",
+      "claim": "the spindle scenario on a physical ESP32-C6 (die ac:eb:e6:d2:8a:68) writes 6 records in 18 steps with 0 failures into the module's SPI flash, and the next boot reads all 6 back by address and folds to 0x1a0dc56456e0d569",
+      "content_hash": "sha256:e3cde71cd5e9dc89900f84bd0ad5299e22019c01c0fb20bf1a7540157f3530ec",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "hw"
+        }
+      ]
+    },
+    {
+      "key": "verify/307f469+/bare-metal/c6-cut/2026-12-10T01:17:17Z",
+      "activity": "verify",
+      "subject": "c6-cut",
+      "platform": "bare-metal",
+      "revision": "307f469+",
+      "created": "2026-12-10T01:17:17Z",
+      "class": "partial",
+      "claim": "a volume on a physical ESP32-C6 (die ac:eb:e6:d2:8a:68) whose power is switched off mid-write opens on the next boot with 73 records, folding to 0x206a7e7b44491ec2, and every one of the 30 the reader saw named is among them",
+      "content_hash": "sha256:62e48c4db26f03177e07397c010838d587f879d50b2d297181f13adda27c40cc",
+      "target": "riscv32imac-unknown-none-elf",
+      "kind": "fact",
+      "establishes": [
+        {
+          "part": "esp32-c6",
+          "cell": "nor"
+        }
+      ]
+    },
+    {
+      "key": "verify/307f469+/host/coverage/2026-12-10T01:17:23Z",
+      "activity": "verify",
+      "subject": "coverage",
+      "platform": "host",
+      "revision": "307f469+",
+      "created": "2026-12-10T01:17:23Z",
+      "class": "exhaustive",
+      "claim": "the build declares 11 parts over 8 targets: 14 cells stated as established, 8 impossible, and 55 reachable with no record yet",
+      "content_hash": "sha256:dc990934df4f20b7091ad599009ecf8edf0440eb818c5ac45e1d5229fad8265a",
       "kind": "fact"
     }
   ],
@@ -3216,10 +3354,13 @@
             "state": "established",
             "provisional": false,
             "records": [
+              "verify/5882c18+/bare-metal/c6/2026-12-10T01:14:02Z",
               "verify/a2f4018/bare-metal/c6/2026-12-10T00:50:51Z",
               "verify/27e2ac3/bare-metal/c6/2026-12-10T00:13:41Z",
               "verify/1e5d23e+/bare-metal/c6/2026-12-10T00:11:45Z",
+              "verify/307f469+/bare-metal/c6/2026-12-10T01:16:22Z",
               "verify/2713a16/bare-metal/c6-cut/2026-12-10T00:49:02Z",
+              "verify/882b2fa/bare-metal/c6/2026-12-10T01:11:45Z",
               "verify/6586d1d+/bare-metal/c6/2026-12-09T23:23:17Z",
               "verify/6586d1d+/bare-metal/c6/2026-12-09T23:24:54Z",
               "verify/b7db932/bare-metal/c6/2026-12-09T23:40:22Z"
@@ -3250,7 +3391,10 @@
             "state": "established",
             "provisional": false,
             "records": [
+              "verify/882b2fa+/bare-metal/c6-cut/2026-12-10T01:12:42Z",
+              "verify/5882c18+/bare-metal/c6-cut/2026-12-10T01:15:15Z",
               "verify/27e2ac3/bare-metal/c6/2026-12-10T00:13:41Z",
+              "verify/307f469+/bare-metal/c6-cut/2026-12-10T01:17:17Z",
               "verify/1e5d23e+/bare-metal/c6/2026-12-10T00:11:45Z",
               "verify/2713a16/bare-metal/c6-cut/2026-12-10T00:49:02Z",
               "verify/a2f4018+/bare-metal/c6-cut/2026-12-10T00:52:02Z"
