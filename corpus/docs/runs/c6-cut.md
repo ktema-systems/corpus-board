@@ -11,6 +11,7 @@ ktma:
   command: "verify/c6/cut.sh"
   source: "verify/c6"
   href: "/proofs/c6-cut.cast"
+  video: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/run-c6-cut/20261210-022513.mp4"
   poster: "/proofs/c6-cut.png"
   posterAlt: >-
     A terminal running the cut: the board writes record after record, the hub switches its power
