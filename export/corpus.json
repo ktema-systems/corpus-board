@@ -1,7 +1,7 @@
 {
   "format": "ktema-corpus/0.4",
-  "revision": "2231387+",
-  "digest": "sha256:88441ba52d098b359145ef48c6899ec5fb942f0b50f04056beccd40887fa1128",
+  "revision": "9d89129+",
+  "digest": "sha256:b697e777b8e865d0484e0266ad6877969566dba64a44870d999e3b87ed35681e",
   "properties": [
     {
       "id": "record-on-the-machine",
@@ -3116,8 +3116,8 @@
       }
     ],
     "counts": {
-      "established": 16,
-      "absent": 53,
+      "established": 19,
+      "absent": 50,
       "impossible": 8
     },
     "targets": [
@@ -3214,8 +3214,8 @@
         "id": "thumbv7em-none-eabihf",
         "class": "bare metal",
         "package": {
-          "state": "unavailable",
-          "provisional": false
+          "state": "available",
+          "provisional": true
         },
         "ships": [
           "Header",
@@ -3228,6 +3228,7 @@
           "stm32f7"
         ],
         "established": [
+          "pkg",
           "emu"
         ]
       },
@@ -3291,6 +3292,99 @@
         "established": [
           "pkg"
         ]
+      },
+      {
+        "id": "aarch64-unknown-linux-musl",
+        "class": "static",
+        "package": {
+          "state": "available",
+          "provisional": true
+        },
+        "ships": [
+          "Header",
+          "static library",
+          "example"
+        ],
+        "parts": [],
+        "established": []
+      },
+      {
+        "id": "x86_64-unknown-linux-musl",
+        "class": "static",
+        "package": {
+          "state": "available",
+          "provisional": true
+        },
+        "ships": [
+          "Header",
+          "static library",
+          "example"
+        ],
+        "parts": [],
+        "established": []
+      },
+      {
+        "id": "aarch64-linux-android",
+        "class": "hosted",
+        "package": {
+          "state": "available",
+          "provisional": true
+        },
+        "ships": [
+          "Header",
+          "static library",
+          "example",
+          "shared object",
+          "Binding",
+          "daemon"
+        ],
+        "parts": [],
+        "established": []
+      },
+      {
+        "id": "thumbv7m-none-eabi",
+        "class": "bare metal",
+        "package": {
+          "state": "available",
+          "provisional": true
+        },
+        "ships": [
+          "Header",
+          "static library",
+          "example"
+        ],
+        "parts": [],
+        "established": []
+      },
+      {
+        "id": "armv7r-none-eabihf",
+        "class": "bare metal",
+        "package": {
+          "state": "available",
+          "provisional": true
+        },
+        "ships": [
+          "Header",
+          "static library",
+          "example"
+        ],
+        "parts": [],
+        "established": []
+      },
+      {
+        "id": "aarch64-unknown-none",
+        "class": "bare metal",
+        "package": {
+          "state": "available",
+          "provisional": true
+        },
+        "ships": [
+          "Header",
+          "static library",
+          "example"
+        ],
+        "parts": [],
+        "established": []
       }
     ],
     "parts": [
@@ -3415,7 +3509,9 @@
         "cells": [
           {
             "kind": "pkg",
-            "state": "absent"
+            "state": "established",
+            "provisional": true,
+            "records": []
           },
           {
             "kind": "hw",
@@ -3456,7 +3552,9 @@
         "cells": [
           {
             "kind": "pkg",
-            "state": "absent"
+            "state": "established",
+            "provisional": true,
+            "records": []
           },
           {
             "kind": "hw",
@@ -3497,7 +3595,9 @@
         "cells": [
           {
             "kind": "pkg",
-            "state": "absent"
+            "state": "established",
+            "provisional": true,
+            "records": []
           },
           {
             "kind": "hw",
