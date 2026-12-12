@@ -1,5 +1,5 @@
 ---
-title: "The power died. The record did not."
+title: "No OS. No database. The record answered."
 description: >-
   Six records written into a chip's own flash, the power cut by hand, and the same six read at the
   same addresses by two chips that share nothing with the writer. No database, no filesystem, no
@@ -28,9 +28,9 @@ ktma:
     - label: "One question"
       value: "0 to 7,200 s, five records, answered from the stored addresses"
     - label: "The cut"
-      value: "the hub switch turned by hand; the part reports a power-on reset, not a reset line"
+      value: "the hub switch turned by hand; RCC_CSR reports a power-on reset"
     - label: "Links lost at the cut"
-      value: "4 of 4 on the switched hub, each observed leaving the host's bus"
+      value: "3 of 3 the host watched, each leaving its bus; the FPGA is on the same switch"
     - label: "Digest"
       value: "0x1a0dc56456e0d569, in the boot that wrote and in both boots that read"
     - label: "The medium"
@@ -57,7 +57,7 @@ walking the addresses between two times. Nothing stands between the question and
 index to look up, no filesystem to mount, no host process to restart.
 
 Then the power is cut, by hand, in the middle of the take. The record is still there when it
-returns, and the part reports the cause of its own absence: a power-on reset, not a reset line.
+returns, and the part reports the cause of its own absence: a power-on reset.
 
 ## Why that matters
 
@@ -85,10 +85,10 @@ of which holds nothing but the bytes the host carried. Alongside them an ECP5 on
 The ECP5 is an FPGA: a die, the silicon itself, with no processor core. It recomputes the value
 behind every identifier the writer printed.
 
-The switch goes off. The writer leaves the bus, and so do the two readers and the ECP5: the host
-watches all four links disappear, which is how the take knows the cut reached every part on that
-hub. When the switch comes back the writer boots, reads the same six records, and reports the same
-digest.
+The switch goes off. The writer leaves the bus, and so do the two readers: the host watches three
+links disappear, which is how the take knows the cut reached every part on that hub. The ECP5 is on
+the same switch, so its lights go out in the film, though the take does not watch its link. When the
+switch comes back the writer boots, reads the same six records, and reports the same digest.
 
 ## What the four parts do not share
 
