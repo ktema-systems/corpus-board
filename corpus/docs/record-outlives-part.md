@@ -148,3 +148,8 @@ The console is recorded from the session that ran the parts, and the film is of 
 the switch turned off by hand on the spoken cue. The two are joined on two anchors, so a step that
 runs longer in one than the other does not move the rest. Every frame carries the take's id and the
 build it was made with.
+
+## The account in writing
+
+The bench, the reset register, the three links the host watched, and what the take does not show,
+written out: [Four chips, one cut](https://blog.ktema.systems/four-chips-one-cut/).
