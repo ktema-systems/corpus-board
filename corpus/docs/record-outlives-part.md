@@ -1,5 +1,5 @@
 ---
-title: "The record does not need the chip that wrote it."
+title: "The record does not need the chip that wrote it"
 description: >-
   Six records written into a chip's own flash, the power cut by hand, and the same six read at the
   same addresses by two chips that share nothing with the writer. No database, no filesystem, no
