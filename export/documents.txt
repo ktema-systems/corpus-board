@@ -10,6 +10,7 @@ kernel-seam.md
 medium-image.md
 outside-the-alphabet.md
 reader-check.md
+record-outlives-part.md
 rtos-module.md
 runs/c-abi.md
 runs/c6-cut.md

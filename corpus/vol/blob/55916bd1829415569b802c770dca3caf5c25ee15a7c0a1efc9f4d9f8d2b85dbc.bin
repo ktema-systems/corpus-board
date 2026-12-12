@@ -1,0 +1,41 @@
+{
+  "activity": "demo",
+  "subject": "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record",
+  "platform": "bare-metal",
+  "revision": "7e6c87f",
+  "created": "2026-12-11T23:39:01Z",
+  "class": "exhaustive",
+  "claim": "A record written on an STM32F7 survives a power cut and is read at the same addresses by an\nESP32-C6 and an ESP32-S3, while an ECP5 that runs none of the engine recomputes the value behind\nevery identifier the writer printed.",
+  "kind": "fact",
+  "links": [],
+  "axes": {},
+  "parameters": {
+    "take": "20261211-233901",
+    "revision_inferred": true
+  },
+  "payload": "{\n  \"take\": \"20261211-233901\",\n  \"markers\": 28,\n  \"cast_bytes\": 37196,\n  \"caption_bytes\": 0,\n  \"video_bytes\": 61424097\n}",
+  "content_hash": "sha256:841cc34b2934d652e3adfd246d21e6b6de972099a0dacf030445b3e8558d5aad",
+  "establishes": [
+    {
+      "part": "stm32f7",
+      "cell": "hw"
+    },
+    {
+      "part": "esp32-c6",
+      "cell": "hw"
+    },
+    {
+      "part": "esp32-s3",
+      "cell": "hw"
+    },
+    {
+      "part": "ecp5",
+      "cell": "hw"
+    }
+  ],
+  "object": {
+    "path": "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record/20261211-233901.mp4",
+    "bytes": 61424097,
+    "digest": "sha256:7d3737803c39e369f758993bac401745d739ca91f8597ec7704879b3f3dc376c"
+  }
+}
