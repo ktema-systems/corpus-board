@@ -1,23 +1,21 @@
 {
- "format": "corpus-depends/0.1",
- "note": "A claim rests on the subjects listed here. A subject with no current record leaves the claim unbacked, which is what the four states report. A claim absent from this file is undeclared, and its state is unknown.",
- "claims": {
-  "record-on-the-machine": [
-   "esp32s3_fpga-litewing_icesugarpro-witness",
-   "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
-  ],
-  "medium-survives-the-cut": [
-   "esp32s3_fpga-litewing_icesugarpro-witness",
-   "c6-cut",
-   "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
-  ],
-  "second-reader": [
-   "esp32s3_fpga-litewing_icesugarpro-witness",
-   "fpga-icesugarpro-audit",
-   "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
-  ],
-  "cost-stays-flat": [
-   "volume-sweep"
-  ]
- }
+  "format": "corpus-depends/0.1",
+  "note": "A claim rests on the subjects listed here. A subject with no current record leaves the claim unbacked, which is what the four states report. A claim absent from this file is undeclared, and its state is unknown.",
+  "claims": {
+    "record-on-the-machine": [
+      "esp32s3_fpga-litewing_icesugarpro-witness",
+      "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
+    ],
+    "medium-survives-the-cut": [
+      "esp32s3_fpga-litewing_icesugarpro-witness",
+      "c6-cut",
+      "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
+    ],
+    "second-reader": [
+      "esp32s3_fpga-litewing_icesugarpro-witness",
+      "fpga-icesugarpro-audit",
+      "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
+    ],
+    "cost-stays-flat": ["volume-sweep"]
+  }
 }
