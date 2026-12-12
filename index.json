@@ -1,6 +1,6 @@
 {
   "format": "corpus-hub/0.3",
-  "digest": "dc4d32b2618fa91e9722a497676e6b8e09620e5958866a4969cad5c91c98bbe8",
+  "digest": "895f5c7f1ea70d4fd24c0b888636db6836bd41bc4523b9dd813b68d2cd0170fb",
   "export": "https://raw.githubusercontent.com/ktema-systems/corpus-board/main/export",
   "holds": [
     "vol",

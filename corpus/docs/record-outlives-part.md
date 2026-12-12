@@ -1,10 +1,9 @@
 ---
-title: "The record outlives the part that wrote it"
+title: "Nothing to rebuild when the power comes back"
 description: >-
-  Four parts with nothing in common but the bytes. An STM32F7 writes six records into its own
-  flash, the hub switch is turned off by hand, and the same six are read back at the same
-  addresses by a RISC-V part and an Xtensa part. An ECP5 that runs none of the engine recomputes
-  the value behind every identifier the writer printed.
+  Six records written into a chip's own flash, the power cut by hand, and the same six read at the
+  same addresses by two chips that share nothing with the writer. No database, no filesystem, no
+  server to restart.
 ktma:
   id: "mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record"
   line: "medium-survives-the-cut"
@@ -13,8 +12,8 @@ ktma:
   products: ["Ktema"]
   platforms: ["bare-metal", "fpga"]
   claim: >-
-    A record written on one part survives the loss of its power and is read at the same addresses
-    by parts that share nothing with the writer but the bytes.
+    Data written into a part's own flash is read back at the same addresses by parts that share
+    nothing with the writer, and nothing has to be rebuilt when the power returns.
   evidence: "One take: the rail cut by hand, two readers of the same bytes, and a die that recomputes them."
   source: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record/20261211-233901.mp4"
   poster: "/proofs/record-outlives-part.jpg"
@@ -23,13 +22,17 @@ ktma:
     right and the iCESugar-Pro below it, all four lit before the switch is turned off.
   facts:
     - label: "Records written"
-      value: "6, one at each point of the scenario's key space"
-    - label: "Digest"
-      value: "0x1a0dc56456e0d569, in the boot that wrote and in both boots that read"
+      value: "6, one for each point of the scenario"
+    - label: "Working memory"
+      value: "peak 10,800 bytes while writing, 1,472 bytes on each reading boot"
+    - label: "One question"
+      value: "0 to 7,200 s, five records, answered from the stored addresses"
     - label: "The cut"
       value: "the hub switch turned by hand; the part reports a power-on reset, not a reset line"
     - label: "Links lost at the cut"
       value: "4 of 4 on the switched hub, each observed leaving the host's bus"
+    - label: "Digest"
+      value: "0x1a0dc56456e0d569, in the boot that wrote and in both boots that read"
     - label: "The medium"
       value: "262,144 bytes at 0x080c0000, two 128 KB sectors of the F7's first bank"
     - label: "Carrier"
@@ -42,28 +45,49 @@ ktma:
       value: "STM32F7 (Arm), ESP32-C6 (RISC-V), ESP32-S3 (Xtensa, on battery), ECP5-25F (no core)"
 ---
 
-## What the take is
+## What this shows
 
-One run of one claim on four parts that were chosen for how little they share. The writer is a
-NUCLEO-F767ZI running an Arm core with no operating system. Its flash holds the records, and its
-own boot reads them back by address. The switch that feeds it is a hub, turned off by hand in the
-middle of the take.
+A machine can usually be asked what it did only while a database is running under it. The record
+is a row, the question is a query, and a planner, an index, and a running process have to be
+alive to answer. When the machine loses power, the answer waits for all of that to come back.
 
-What comes back is read by two parts in turn, a RISC-V ESP32-C6 and an Xtensa ESP32-S3, each of
-which holds nothing but the bytes the host carried. Alongside them an ECP5 on an iCESugar-Pro,
+This take is of a different arrangement. Each record is written at an address that comes from the
+record's own coordinates, in the part's own flash. Asking about it is reading that address, or
+walking the addresses between two times. Nothing stands between the question and the bytes: no
+index to look up, no filesystem to mount, no host process to restart.
+
+Then the power is cut, by hand, in the middle of the take. The record is still there when it
+returns, and the part reports the cause of its own absence: a power-on reset, not a reset line.
+
+## Why that matters
+
+- Nothing to rebuild. After the cut the writer boots and reads the same six records and the same
+  digest. No index is rebuilt, and no host process is started to read a flash chip.
+- No database under it. A question about a time and an origin is an address to read, or a range of
+  addresses to walk, so the answer comes from the stored bytes rather than from a server.
+- No card, no filesystem. The records live in the part's internal flash. There is nothing to mount
+  and no removable medium to lose.
+- Small enough for the edge. Writing peaked at 10,800 bytes of working memory on the part, and each
+  reading boot peaked at 1,472 bytes. That footprint fits the space a microcontroller has, which
+  is what puts a queryable history inside a sensor, a motor controller, or a robot instead of in a
+  rack behind it.
+
+## What the take runs
+
+One run of one claim, on four parts chosen for how little they share. The writer is a
+NUCLEO-F767ZI, an Arm core with no operating system. Its flash holds the records, and its own boot
+reads them back by address. It also asks the volume a question over a time range, and gets five
+records back without an index to look them up in.
+
+The host then reads the writer's region out over SWD, byte for byte, and interprets nothing on the
+way. That image is loaded into two readers in turn, a RISC-V ESP32-C6 and an Xtensa ESP32-S3, each
+of which holds nothing but the bytes the host carried. Alongside them an ECP5 on an iCESugar-Pro,
 which has no core at all, recomputes the value behind every identifier the writer printed.
-
-## What runs
-
-The writer runs the scenario once and leaves six records in its own flash at `0x080c0000`. It then
-reads them back in the same boot and reports the digest over the set. The host reads the region out
-over SWD, byte for byte, and interprets nothing on the way.
 
 The switch goes off. The writer leaves the bus, and so do the two readers and the die: the host
 watches all four links disappear, which is how the take knows the cut reached every part on that
-hub. When the switch comes back the writer boots and reports that it came up from a power-on reset
-rather than from a reset line, which is the difference between losing the rail and being restarted.
-It reads the same six records and the same digest.
+hub. When the switch comes back the writer boots, reads the same six records, and reports the same
+digest.
 
 ## What the four parts do not share
 
@@ -99,11 +123,11 @@ Q. Is the engine running on the FPGA?
 A. No. The die holds no core and runs none of the engine. It is handed the identifiers and a
 decoder that recomputes the value behind each one, which makes it a second reader of the set.
 
-Q. What does the cut prove that a reset does not?
+Q. What does cutting the power prove that a reset does not?
 
-A. A reset leaves the rail up, so a record held in power and a record held in flash look the same.
-The cut removes the supply and the host confirms it by the part's own reset cause and by every
-link on the hub leaving the bus.
+A. A reset leaves the supply up, so a record held in power and a record held in flash look the
+same. The cut removes the supply, and the host confirms it twice: by the part's own reset cause,
+and by every link on the hub leaving the bus.
 
 Q. Why four parts instead of one?
 
@@ -113,12 +137,12 @@ the same bytes proves the record.
 
 Q. Who carried the bytes?
 
-A. The host did, over SWD, without interpreting them. The carrier is the writer's region as it
-stands, and the audit that follows reads that same file with no board in the path.
+A. The host did, over SWD, without interpreting them. The readers open their own copy of the
+writer's region, so the take does not claim they pulled the bytes off the writer's flash.
 
 ## How the take is recorded
 
 The console is recorded from the session that ran the parts, and the film is of the same run, with
-the switch turned by hand on the spoken cue. The two are joined on two anchors, so a step that runs
-longer in one than the other does not move the rest. Every frame carries the take's id and the
+the switch turned off by hand on the spoken cue. The two are joined on two anchors, so a step that
+runs longer in one than the other does not move the rest. Every frame carries the take's id and the
 build it was made with.

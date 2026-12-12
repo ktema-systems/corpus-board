@@ -6,6 +6,7 @@ description: >-
   is off.
 ktma:
   kind: "run"
+  order: 0
   line: "record-on-the-machine"
   id: "aarch64"
   products: ["Ktema", "Kletos"]
