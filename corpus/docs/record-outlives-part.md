@@ -1,5 +1,5 @@
 ---
-title: "Nothing to rebuild when the power comes back"
+title: "The power died. The record did not."
 description: >-
   Six records written into a chip's own flash, the power cut by hand, and the same six read at the
   same addresses by two chips that share nothing with the writer. No database, no filesystem, no
@@ -14,7 +14,7 @@ ktma:
   claim: >-
     Data written into a part's own flash is read back at the same addresses by parts that share
     nothing with the writer, and nothing has to be rebuilt when the power returns.
-  evidence: "One take: the rail cut by hand, two readers of the same bytes, and a die that recomputes them."
+  evidence: "One take: the rail cut by hand, two readers of the same bytes, and an FPGA that recomputes them."
   source: "https://pub-836aff2583c345ec8edfbd9fc6083ef0.r2.dev/demo/mcu_fpga-nucleof767_esp32c6_esp32s3_icesugarpro-record/20261211-233901.mp4"
   poster: "/proofs/record-outlives-part.jpg"
   posterAlt: >-
@@ -37,7 +37,7 @@ ktma:
       value: "262,144 bytes at 0x080c0000, two 128 KB sectors of the F7's first bank"
     - label: "Carrier"
       value: "262,144 bytes read out over SWD and handed on unchanged"
-    - label: "Die answers"
+    - label: "FPGA answers"
       value: "0 on the exchanged pair and 1 on the writer's, over 120 lines"
     - label: "The two totals"
       value: "1,050,365 for both files, so a sum over the set accepts the control"
@@ -81,10 +81,11 @@ records back without an index to look them up in.
 
 The host then reads the writer's region out over SWD, byte for byte, and interprets nothing on the
 way. That image is loaded into two readers in turn, a RISC-V ESP32-C6 and an Xtensa ESP32-S3, each
-of which holds nothing but the bytes the host carried. Alongside them an ECP5 on an iCESugar-Pro,
-which has no core at all, recomputes the value behind every identifier the writer printed.
+of which holds nothing but the bytes the host carried. Alongside them an ECP5 on an iCESugar-Pro.
+The ECP5 is an FPGA: a die, the silicon itself, with no processor core. It recomputes the value
+behind every identifier the writer printed.
 
-The switch goes off. The writer leaves the bus, and so do the two readers and the die: the host
+The switch goes off. The writer leaves the bus, and so do the two readers and the ECP5: the host
 watches all four links disappear, which is how the take knows the cut reached every part on that
 hub. When the switch comes back the writer boots, reads the same six records, and reports the same
 digest.
@@ -98,9 +99,9 @@ digest.
 | Erase unit | 128 KB | 4 KB | 4 KB | configuration memory |
 | Load path | SWD | UART bootloader | UART bootloader | SPI configuration |
 
-The die is the part that makes the agreement mean something. It cannot run the engine, so a match
-cannot be the same code running a second time. The host divides and the die multiplies by a
-reciprocal, and the two implementations share the identifiers and nothing else.
+The ECP5 is the part that makes the agreement mean something. It has no core, so a match cannot be
+the same code running a second time. The host divides and the ECP5 multiplies by a reciprocal, and
+the two implementations share the identifiers and nothing else.
 
 ## What the readers add
 
@@ -111,16 +112,17 @@ the part keeps running.
 
 ## The control
 
-The die is handed the identifiers of the six records as two files. The second file has two packs
+The ECP5 is handed the identifiers of the six records as two files. The second file has two packs
 exchanged, so every line keeps its own value and the sum over the set is unchanged. Both totals are
-1,050,365. The die answers 1 for the writer's file and 0 for the exchanged one, so the answer is
-per value rather than per sum, which is what a checksum cannot do.
+1,050,365. The ECP5 answers 1 for the writer's file and 0 for the exchanged one, so the answer is
+per value rather than per sum, which is what a checksum cannot do. A checksum only verifies the
+volume; Ktema verifies the identity of every coordinate.
 
 ## Questions the take invites
 
 Q. Is the engine running on the FPGA?
 
-A. No. The die holds no core and runs none of the engine. It is handed the identifiers and a
+A. No. The ECP5 holds no core and runs none of the engine. It is handed the identifiers and a
 decoder that recomputes the value behind each one, which makes it a second reader of the set.
 
 Q. What does cutting the power prove that a reset does not?
